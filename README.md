@@ -32,6 +32,8 @@ RAM and only a working set of them is cached in VRAM.
 > rather than contention with something else. If you reproduce this with a browser, a game or
 > another model running, expect less headroom and possibly different speeds.
 
+> **On RTX 50 series, a different engine may work better**, and the approach may differ with the architecture.
+
 ---
 
 ## Results
