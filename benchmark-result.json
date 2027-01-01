@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "seed": 1198630985,
+  "at": 1798727587788,
+  "model": "Qwen4-35B-A3B-Abliterated-Q4_K_M",
+  "quant": "",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "memory": "6 GB",
+  "cpu": "AMD Ryzen 7 7735H with Radeon Graphics",
+  "ram": "31 GB",
+  "build": "v0.1.97",
+  "context": 49152,
+  "rows": {
+    "conv": {
+      "tps": 43.4,
+      "n": 926,
+      "draftN": 523,
+      "draftAccepted": 380
+    },
+    "struct": {
+      "tps": 86.6,
+      "n": 2048,
+      "draftN": 1477,
+      "draftAccepted": 1464
+    },
+    "prose": {
+      "tps": 47.3,
+      "n": 1200,
+      "draftN": 760,
+      "draftAccepted": 463
+    },
+    "prefill": {
+      "tps": 1103,
+      "n": 16700
+    }
+  },
+  "summary": "Benchmark complete.",
+  "durationMs": 88443,
+  "outputTps": 86.6,
+  "promptTps": 1103,
+  "source": "engine"
+}

@@ -1,0 +1,27 @@
+@echo off
+rem Sanitized launch command reconstructed from the running engine process
+rem (Strata 0.1.97, Windows, CUDA 13 build) on 2026-12-31.
+rem Replace the placeholders before use:
+rem   <STRATA_APP>   e.g. <USERPROFILE>\AppData\Local\Programs\Strata
+rem   <STRATA_DATA>  e.g. <STRATA_APP>\Strata-data
+rem   <MODEL_DIR>    where Qwen4-35B-A3B-Abliterated-Q4_K_M-trunk40.gguf,
+rem                  Qwen4-35B-A3B-Abliterated-Q4_K_M.gguf, mmproj-*.gguf
+rem                  and mtp-rt-blk40 live
+rem
+rem Environment variables (set in the model config's env block):
+rem   set STRATA_NATIVE_DENSE_ARENA=1
+rem   set STRATA_RESIDENT_HEADROOM_GIB=2
+
+<STRATA_APP>\components\shapes\q4_lite\engine\0.1.97-windows-x86_64-cuda-cuda13\strata.exe --serve ^
+  --pack <STRATA_DATA>\packs\qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-q4-k-m ^
+  --native <MODEL_DIR>\Qwen4-35B-A3B-Abliterated-Q4_K_M-trunk40.gguf ^
+  --ple-gguf <MODEL_DIR>\Qwen4-35B-A3B-Abliterated-Q4_K_M.gguf ^
+  --expert-profile <STRATA_DATA>\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-q4-k-m\expert-profile-40x256.bin ^
+  --expert-cache auto --expert-cache-per-layer --resident-experts ^
+  --kv k8v4 --kv-resident 20480 --kv-grow --max-context 49152 ^
+  --native-dense-gguf <MODEL_DIR>\Qwen4-35B-A3B-Abliterated-Q4_K_M-trunk40.gguf ^
+  --prefill auto --ram-keep-gib 0 --host-core sibling ^
+  --conversation-cache-mib 512 --conversation-cache-min-tokens 1024 ^
+  --lookup-max-t 0 --vram-reserve-mib 0 --vision ^
+  --mtp <MODEL_DIR>\mtp-rt-blk40 --spec 2 --spec-min-p 0.5 ^
+  --mtp-draft-vocab <STRATA_APP>\control\data\draft_vocab.bin
