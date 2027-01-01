@@ -1,0 +1,53 @@
+{
+  "_comment": "Sanitized excerpt of the Strata model config (paths replaced with placeholders). Fields shown are those used by this setup; the original file also carries engine-managed metadata.",
+  "model_name": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-q4-k-m",
+  "display_name": "Qwen4-35B-A3B-Abliterated-Q4_K_M",
+  "arch": "qwen4exp_q4_lite",
+  "port": 8080,
+  "drafting": "mtp",
+  "effort": "off",
+  "thinking": "off",
+  "mtp": true,
+  "qwen4_mtp": "<MODEL_DIR>\\mtp-rt-blk40",
+  "qwen4_mtp_mode": "on",
+  "qwen4_mtp_spec": 2,
+  "qwen4_mtp_min_p": 0.5,
+  "vision": {
+    "mmproj": "<MODEL_DIR>\\mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "model": "<MODEL_DIR>\\Qwen4-35B-A3B-Abliterated-Q4_K_M-trunk40.gguf",
+    "gpu": false,
+    "max_tokens": 1024,
+    "threads": 8
+  },
+  "gpu": 0,
+  "env": {
+    "STRATA_NATIVE_DENSE_ARENA": "1",
+    "STRATA_RESIDENT_HEADROOM_GIB": "2"
+  },
+  "args": [
+    "--pack", "<STRATA_DATA>\\packs\\qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-q4-k-m",
+    "--native", "<MODEL_DIR>\\Qwen4-35B-A3B-Abliterated-Q4_K_M-trunk40.gguf",
+    "--ple-gguf", "<MODEL_DIR>\\Qwen4-35B-A3B-Abliterated-Q4_K_M.gguf",
+    "--expert-profile", "<STRATA_DATA>\\models\\qwen4-35b-a3b\\prepared\\UD-Q4_K_XL\\qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-q4-k-m\\expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--kv", "k8v4",
+    "--vision",
+    "--spec", "2",
+    "--native-dense-gguf", "<MODEL_DIR>\\Qwen4-35B-A3B-Abliterated-Q4_K_M-trunk40.gguf",
+    "--prefill", "auto",
+    "--ram-keep-gib", "0",
+    "--resident-experts",
+    "--conversation-cache-mib", "512",
+    "--lookup-max-t", "0",
+    "--kv-grow",
+    "--expert-cache-per-layer",
+    "--host-core", "sibling",
+    "--max-context", "49152",
+    "--vram-reserve-mib", "0",
+    "--kv-resident", "20480",
+    "--conversation-cache-min-tokens", "1024",
+    "--mtp", "<MODEL_DIR>\\mtp-rt-blk40",
+    "--spec-min-p", "0.5",
+    "--mtp-draft-vocab", "<STRATA_APP>\\control\\data\\draft_vocab.bin"
+  ]
+}
